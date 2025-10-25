@@ -38,7 +38,8 @@
  */
 
 #include "contiki.h"
-
+#include "net/linkaddr.h"
+#include "sys/node-id.h"
 #include <stdio.h> /* For printf() */
 /*---------------------------------------------------------------------------*/
 PROCESS(hello_world_process, "Hello world process");
@@ -54,7 +55,7 @@ PROCESS_THREAD(hello_world_process, ev, data)
   etimer_set(&timer, CLOCK_SECOND * 10);
 
   while(1) {
-    printf("Hello, world\n");
+    printf("Hello from Node %u at time %lu\n", node_id, clock_time());
 
     /* Wait for the periodic timer to expire and then restart the timer. */
     PROCESS_WAIT_EVENT_UNTIL(etimer_expired(&timer));
